@@ -1,0 +1,21 @@
+# Local environment
+.venv/
+.dev/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+
+# Runtime output
+appflask/logs/
+appflask/storage/
+
+# Vue production build (make build)
+appflask/app/static/vue/
+appflask/app/static/js/
+appflask/app/static/img/
+appflask/app/static/fonts/
+appflask/app/static/css/app.*.css
+appflask/app/static/css/chunk-*.css
+appflask/app/templates/vue/
