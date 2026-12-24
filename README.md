@@ -2,6 +2,27 @@
 
 Global CMA project. Comparative properties market analysis.
 
+## Quick start on macOS (Apple Silicon)
+
+```
+brew install uv fnm redis zbar poppler pango pdftk-java python@3.9
+brew services start redis
+fnm install 16
+make setup      # packages, local database on port 5433, frontend build
+make api        # http://127.0.0.1:5000, log in as admin / admin
+```
+
+Also needs [Postgres.app](https://postgresapp.com) with version 14, which includes PostGIS.
+`make help` lists the rest (hot reload frontend, worker, tests, database reset).
+
+* Open `127.0.0.1`, not `localhost`: macOS AirPlay answers on `localhost:5000`.
+* The database is built by `appflask/dev_db.py`, because the migrations cannot start from an
+  empty database. It has 16 sample properties; the rule set and sale prices are invented.
+* PDF emails and invoices need `wkhtmltopdf`, which Homebrew no longer offers.
+  Obsolescence scans need the `helper` schema, linked further down.
+
+The sections below describe the original manual setup.
+
 ## Getting Started
 
 These instructions will aid you in installing the project on development or live environment. For testing and development purposes.

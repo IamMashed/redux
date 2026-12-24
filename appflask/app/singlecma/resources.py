@@ -3,7 +3,7 @@ import logging
 import sys
 from datetime import datetime
 
-from flask import request, current_app, make_response
+from flask import request, make_response
 from flask_restful import Resource
 from sqlalchemy.exc import IntegrityError
 from werkzeug.exceptions import HTTPException
@@ -147,8 +147,6 @@ class SingleCMAApi(Resource):
         except Exception as e:
             import traceback
             traceback.print_exc(file=sys.stdout)
-            if current_app.debug:
-                current_app.logger.debug(traceback.print_exc(sys.stdout))
             response = jsonify(e.args)
             response.status_code = 500
             return response
